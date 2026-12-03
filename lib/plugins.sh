@@ -40,10 +40,34 @@ select_optional_plugins() {
     state_set optional_plugins "$joined"
 }
 
-install_pstack() {
-    local installed="$1" id='pstack@pstack-claude' listing registered
+marketplace_registered() {
+    local listing
     listing="$(codex plugin marketplace list --json)" || return
-    registered="$(cfg pstack-marketplace <<<"$listing")" || return
+    cfg marketplace "$@" <<<"$listing"
+}
+
+install_taste_skill() {
+    local id='taste-skill@taste-skill' repo='Leonxlnx/taste-skill' listing installed registered
+    registered="$(marketplace_registered taste-skill "$repo")" || return
+    listing="$(codex plugin list --json)" || return
+    installed="$(cfg plugins <<<"$listing")" || return
+    if grep -Fxq -- "disabled:$id" <<<"$installed"; then
+        undex_record 'Taste Skill plugin' pending 'installed but disabled; enable through /plugins'
+        return 0
+    fi
+    if [[ -z "$registered" ]]; then
+        codex plugin marketplace add "$repo" || return
+    elif [[ "$UNDEX_UPDATE" == 1 ]]; then
+        codex plugin marketplace upgrade taste-skill || return
+    fi
+    if [[ "$UNDEX_UPDATE" == 1 || -z "$registered" ]] || ! grep -Fxq -- "$id" <<<"$installed"; then
+        codex plugin add "$id" || return
+    fi
+}
+
+install_pstack() {
+    local installed="$1" id='pstack@pstack-claude' registered
+    registered="$(marketplace_registered pstack-claude michael-denyer/pstack-claude)" || return
     if grep -Fxq -- "disabled:$id" <<<"$installed"; then
         undex_record 'pstack plugin' pending 'installed but disabled; enable through /plugins'
         return 0

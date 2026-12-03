@@ -53,13 +53,17 @@ elif name == 'codex':
         print(json.dumps({'installed':[{'pluginId': x, 'installed':True, 'enabled':x not in s.get('disabled_plugins',[]), 'version':'1.0.0'} for x in s['plugins']], 'available':[]}))
     elif args == ['plugin','marketplace','list','--json']:
         print(json.dumps({'marketplaces': s.get('marketplaces', [])}))
-    elif args == ['plugin','marketplace','add','michael-denyer/pstack-claude']:
+    elif args[:3] == ['plugin','marketplace','add'] and args[3] in ('michael-denyer/pstack-claude', 'Leonxlnx/taste-skill'):
+        repo = args[3]
         s.setdefault('marketplaces', []).append({
-            'name': 'pstack-claude',
-            'marketplaceSource': {'sourceType': 'git', 'source': 'https://github.com/michael-denyer/pstack-claude.git'},
+            'name': repo.split('/')[1],
+            'marketplaceSource': {'sourceType': 'git', 'source': f'https://github.com/{repo}.git'},
         })
     elif args[:2] == ['plugin','add']:
-        if args[2] == 'pstack@pstack-claude' and not s.get('marketplaces'):
+        marketplace = args[2].partition('@')[2]
+        if marketplace in ('pstack-claude', 'taste-skill') and not any(
+            row['name'] == marketplace for row in s.get('marketplaces', [])
+        ):
             sys.exit(1)
         if args[2] not in s['plugins']:
             s['plugins'].append(args[2])

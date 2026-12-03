@@ -3,9 +3,9 @@
 Initial release: `v0.1.0`, squash-integrated from `dev` into `main`. The project is a source
 bundle (`tool.uv.package = false`), not a Python package for publication to PyPI.
 
-Current release: `v0.2.0`, a preview for the pstack migration and project setup helper.
-Its notes are in `docs/releases/v0.2.0.md`. Full fresh-host validation is still
-outstanding, so keep the preview designation when publishing before that validation.
+The current release is [v0.2.1](releases/v0.2.1.md), a preview that adds Taste Skill.
+Full fresh-host validation is still outstanding. Keep the preview designation
+until that validation is complete.
 
 Release preparation creates notes and local assets. Tagging, pushing, and creating
 or publishing a GitHub release are separate explicit steps.
@@ -37,12 +37,12 @@ git status --short
 After the release preparation is committed and the tag is explicitly approved:
 
 ```bash
-git tag -a v0.2.0 -m "Undex v0.2.0"
-mkdir -p dist/v0.2.0
-git archive --format=tar.gz --prefix=undex-0.2.0/ v0.2.0 > dist/v0.2.0/undex-0.2.0.tar.gz
-(cd dist/v0.2.0 && sha256sum undex-0.2.0.tar.gz > SHA256SUMS)
-(cd dist/v0.2.0 && sha256sum -c SHA256SUMS)
-tar -tzf dist/v0.2.0/undex-0.2.0.tar.gz
+git tag -a v0.2.1 -m "Undex v0.2.1"
+mkdir -p dist/v0.2.1
+git archive --format=tar.gz --prefix=undex-0.2.1/ v0.2.1 > dist/v0.2.1/undex-0.2.1.tar.gz
+(cd dist/v0.2.1 && sha256sum undex-0.2.1.tar.gz > SHA256SUMS)
+(cd dist/v0.2.1 && sha256sum -c SHA256SUMS)
+tar -tzf dist/v0.2.1/undex-0.2.1.tar.gz
 ```
 
 The archive contains only the tagged source tree. It excludes `.git`, local
@@ -61,11 +61,11 @@ Push the reviewed branch and tag:
 
 ```bash
 git push origin main
-git push origin v0.2.0
+git push origin v0.2.1
 ```
 
 On GitHub, open **Releases → Draft a new release**, select the existing tag, use
-`Undex v0.2.0` as the title, paste the notes from `docs/releases/v0.2.0.md`, and
+`Undex v0.2.1 (preview)` as the title, paste the notes from `docs/releases/v0.2.1.md`, and
 attach both assets. Save the draft before publishing. GitHub CLI is not required.
 
 Set the changelog date when publication is approved. Review the GitHub draft

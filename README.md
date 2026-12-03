@@ -31,7 +31,7 @@ installation has not yet been verified in a disposable Ubuntu system.
 | Playwright skill | `playwright-cli install --skills=agents --global` |
 | Browser | Chrome, including missing Linux dependencies |
 | Context7 | `npx ctx7 setup --codex --mcp`, with the selected CLI version recorded for retries |
-| Default plugins | pstack from `michael-denyer/pstack-claude` and GitHub through Codex's plugin CLI |
+| Default plugins | Taste Skill, pstack, and GitHub through Codex's plugin CLI |
 
 RTK uses this installation command:
 
@@ -134,10 +134,16 @@ it through `/plugins` when you want to use it.
 Undex uses these commands to install the default plugins.
 
 ```bash
+codex plugin marketplace add Leonxlnx/taste-skill
+codex plugin add taste-skill@taste-skill
 codex plugin marketplace add michael-denyer/pstack-claude
 codex plugin add pstack@pstack-claude
 codex plugin add github@openai-curated-remote
 ```
+
+Undex installs Taste Skill before Codex login, including in noninteractive
+mode. Its `design-taste-frontend` skill uses Node.js 22 or newer and Chrome
+for browser checks. [Taste Skill documentation](https://www.tasteskill.dev/docs#requirements)
 
 If the account/catalog does not expose a plugin through the CLI, open `/plugins`,
 search its name, and install it there. Then rerun Undex. Marketplace availability,
@@ -205,12 +211,11 @@ packages at their recorded versions before updating the tools owned by Undex.
 Tools installed through another package manager may require updating through that
 manager; a failure is reported rather than silently replacing the installation.
 
-Noninteractive mode still performs tool/system installation, may need a configured
-sudo session, and can install selected/default plugins when Codex is already logged
-in. It skips new Codex and Context7 authorization. Optional installation failures
-and personal completion steps are reported as pending. A core tool/configuration
-or integration command failure returns a nonzero status. The script does not claim
-a skipped component is configured.
+Noninteractive mode installs tools and Taste Skill. It may need a configured sudo
+session. It installs pstack, GitHub, and selected optional plugins when Codex is
+already logged in. It skips new Codex and Context7 authorization and reports
+optional installation failures and personal completion steps as pending. A core
+tool, configuration, or integration failure returns a nonzero status.
 
 ## Backups and configuration ownership
 

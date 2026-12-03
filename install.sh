@@ -64,6 +64,7 @@ run_component 'Personal configuration' cfg apply --codex-home "$CODEX_HOME" --ba
 run_component 'RTK integration' configure_rtk || true
 run_component 'Context7 MCP' configure_context7 || true
 run_component 'Playwright skills/browser' configure_playwright || true
+run_component 'Taste Skill plugin' install_taste_skill || true
 run_component 'Codex authentication' ensure_codex_login || true
 select_optional_plugins
 run_component Plugins install_plugins || true

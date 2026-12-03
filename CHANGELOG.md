@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 — 2026-12-03 (preview)
+
+- Install the official Taste Skill Codex plugin by default, including during
+  noninteractive setup before login. The plugin provides
+  `design-taste-frontend`.
+- Keep the installed Taste Skill version on regular reruns and refresh it
+  during `--update`.
+
 ## 0.2.0 — 2026-11-27 (preview)
 
 - Replace `undex-graphify` with `undex-project-setup` for code-only Graphify

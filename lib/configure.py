@@ -198,7 +198,7 @@ def install_project_launcher(path: Path, backup_root: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['apply', 'snapshot', 'project', 'state-get', 'state-set', 'plugins', 'pstack-marketplace', 'context7-check', 'backup-file', 'check-graph', 'launcher'])
+    parser.add_argument('action', choices=['apply', 'snapshot', 'project', 'state-get', 'state-set', 'plugins', 'marketplace', 'context7-check', 'backup-file', 'check-graph', 'launcher'])
     parser.add_argument('values', nargs='*')
     parser.add_argument('--codex-home', type=Path)
     parser.add_argument('--backup-root', type=Path)
@@ -243,17 +243,20 @@ def main() -> None:
         enabled = server.get('enabled', True)
         supported = server.get('url', '').startswith('https://mcp.context7.com/') or any('@upstash/context7-mcp' in str(a) for a in server.get('args', []))
         sys.exit(0 if enabled and supported else 1)
-    elif args.action == 'pstack-marketplace':
+    elif args.action == 'marketplace':
+        if len(args.values) != 2:
+            parser.error('marketplace requires NAME OWNER/REPO')
+        name, repo = args.values
+        url = f'https://github.com/{repo}'
         data = json.load(sys.stdin)
         if not isinstance(data, dict) or not isinstance(data.get('marketplaces'), list):
             raise ValueError('Unsupported Codex marketplace JSON schema; update Codex explicitly')
         for marketplace in data['marketplaces']:
-            if marketplace.get('name') != 'pstack-claude':
+            if marketplace.get('name') != name:
                 continue
             source = marketplace.get('marketplaceSource') or {}
-            url = 'https://github.com/michael-denyer/pstack-claude'
             if source.get('sourceType') != 'git' or source.get('source') not in (url, url + '.git'):
-                sys.exit('The pstack-claude marketplace points to a different source.')
+                sys.exit(f'The {name} marketplace points to a different source.')
             print('registered')
     elif args.action == 'plugins':
         data = json.load(sys.stdin)

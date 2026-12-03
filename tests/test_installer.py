@@ -40,6 +40,18 @@ class InstallerTests(ShellTest):
         self.assertIn('pending',result.stdout)
         self.assertNotIn('pstack:poteto-mode', (self.home/'.codex/AGENTS.md').read_text())
         self.assertFalse((self.home/'.codex/agents').exists())
+        self.assertIn(['codex', 'plugin', 'add', 'taste-skill@taste-skill'], self.calls())
+
+    def test_explicit_update_refreshes_taste_skill(self):
+        self.assert_ok(self.install('--non-interactive'))
+        before = len(self.calls())
+        self.assert_ok(self.install('--non-interactive', '--update'))
+        update_calls = self.calls()[before:]
+        upgrade = ['codex', 'plugin', 'marketplace', 'upgrade', 'taste-skill']
+        add = ['codex', 'plugin', 'add', 'taste-skill@taste-skill']
+        self.assertIn(upgrade, update_calls)
+        self.assertIn(add, update_calls)
+        self.assertLess(update_calls.index(upgrade), update_calls.index(add))
 
     def test_unknown_options_do_not_mutate_home(self):
         before=sorted(p.relative_to(self.home) for p in self.home.rglob('*'))
