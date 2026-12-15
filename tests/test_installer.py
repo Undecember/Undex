@@ -14,11 +14,17 @@ class InstallerTests(ShellTest):
         home = self.home/'.codex'
         home.mkdir()
         (home/'config.toml').write_text('[mcp_servers.other]\nurl="https://example.test"\n')
-        self.assert_ok(self.install('--non-interactive'))
+        result = self.install('--non-interactive')
+        self.assert_ok(result)
         data=tomllib.loads((home/'config.toml').read_text())
         self.assertIn('other',data['mcp_servers'])
         self.assertNotIn('model', data)
         self.assertIn(['codex', 'plugin', 'add', 'pstack@pstack-claude'], self.calls())
+        self.assertIn('$pstack:setup-pstack and choose the Undex routing preset', result.stdout)
+        preset = ROOT/'config/pstack-models.md'
+        self.assertTrue(preset.is_file())
+        self.assertIn(f'`{preset}`', (home/'AGENTS.md').read_text())
+        self.assertFalse((home/'pstack-models.md').exists())
         self.assertTrue((self.home/'.local/bin/undex-project-setup').is_file())
         self.assertFalse((self.home/'.local/bin/undex-graphify').exists())
         before=len(self.calls())
@@ -26,6 +32,22 @@ class InstallerTests(ShellTest):
         after=self.calls()[before:]
         self.assertFalse(any(c[0]=='npm' and '-g' in c for c in after))
         self.assertFalse(any(c[:3]==['codex','plugin','add'] and '--help' not in c for c in after))
+
+    def test_rerun_preserves_pstack_models_already_chosen(self):
+        home = self.home/'.codex'
+        home.mkdir()
+        sheet = home/'pstack-models.md'
+        role = 'swarm workers: gpt-6-luna @low\n'
+        existing_sheet = role + 'session hook: off\n'
+        sheet.write_text(existing_sheet)
+        active_block = f'<!-- pstack:models:start -->\n{role}<!-- pstack:models:end -->\n'
+        agents = home/'AGENTS.md'
+        agents.write_text(active_block)
+        self.assert_ok(self.install('--non-interactive'))
+        self.assert_ok(self.install('--non-interactive', '--update'))
+        self.assertEqual(sheet.read_text(), existing_sheet)
+        self.assertEqual(agents.read_text().count(active_block), 1)
+        self.assertNotIn('feature, refactoring:', agents.read_text())
 
     def test_core_failure_returns_nonzero_and_summary(self):
         self.change(installed=['node','uv'],fail='npm')

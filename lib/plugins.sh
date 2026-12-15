@@ -80,7 +80,7 @@ install_pstack() {
     if [[ "$UNDEX_UPDATE" == 1 || -z "$registered" ]] || ! grep -Fxq -- "$id" <<<"$installed"; then
         codex plugin add "$id" || return
         undex_record 'pstack plugin' ok 'installed'
-        undex_record 'pstack models' pending "in a fresh Codex session, run \$pstack:setup-pstack to choose user-level model settings"
+        undex_record 'pstack models' pending 'in a fresh Codex session, run $pstack:setup-pstack and choose the Undex routing preset or customize the models'
     else
         undex_record 'pstack plugin' ok 'already installed; version preserved'
     fi

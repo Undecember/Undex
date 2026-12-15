@@ -124,10 +124,16 @@ it through `/plugins` when you want to use it.
 4. **RTK:** start a fresh Codex session and trust its generated hook if Codex asks.
    The installer does not copy this server's remembered hook trust.
 
-5. **pstack:** use `$pstack:setup-pstack` in a fresh Codex session to choose
-   models and reasoning effort for your Codex profile. For automatic routing in
-   every project, review and trust the pstack hook through `/hooks`. For routing
-   only in projects you opt into, leave the hook untrusted or select
+5. **pstack:** run `$pstack:setup-pstack` in a fresh Codex session. Choose
+   **Undex routing preset** to load the bundled role models, panel order, and
+   reasoning effort in one step, or customize them in the setup dialog. You can
+   also type `$pstack:setup-pstack use the Undex routing preset`. Review the
+   choices before pstack saves them to your Codex profile.
+   [Preset model sheet](config/pstack-models.md)
+
+   For automatic routing in every project, review and trust the pstack hook
+   through `/hooks`. For routing only in projects you opt into, leave the hook
+   untrusted or select
    `session hook: off` during setup, then use the project helper below.
    See [pstack's Codex setup reference](https://github.com/michael-denyer/pstack-claude/blob/main/plugins/pstack/skills/setup-pstack/references/runtimes.md#codex).
 

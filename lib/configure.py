@@ -92,6 +92,7 @@ def apply_personal_config(bundle_root: Path, codex_home: Path, backup_root: Path
     check_destination(agents)
     existing = agents.read_text() if agents.exists() else ''
     policy = (bundle_root/'config/AGENTS.md').read_text().replace('{{RTK_PATH}}', str(codex_home/'RTK.md'))
+    policy = policy.replace('{{PSTACK_PRESET_PATH}}', str(bundle_root/'config/pstack-models.md'))
     block = f'{START}\n{policy.rstrip()}\n{END}'
     retired_profiles = []
     if START in existing or END in existing:
