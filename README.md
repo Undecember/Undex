@@ -284,9 +284,8 @@ chosen scope and defaults.
 
 ## Release and license
 
-Version `0.1.1` is a preview release, updating model routing after the
-initial `0.1.0` release. See the
-[changelog](CHANGELOG.md), [release notes](docs/releases/v0.1.1.md), and
+Version `0.3.0` is a preview release that adds the Undex pstack routing preset.
+See the [changelog](CHANGELOG.md), [release notes](docs/releases/v0.3.0.md), and
 [release procedure](docs/RELEASING.md).
 
 Undex is licensed under the [MIT License](LICENSE). Installed upstream tools and

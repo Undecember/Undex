@@ -3,7 +3,7 @@
 Initial release: `v0.1.0`, squash-integrated from `dev` into `main`. The project is a source
 bundle (`tool.uv.package = false`), not a Python package for publication to PyPI.
 
-The current release is [v0.2.1](releases/v0.2.1.md), a preview that adds Taste Skill.
+The current release is [v0.3.0](releases/v0.3.0.md), a preview that adds the pstack routing preset.
 Full fresh-host validation is still outstanding. Keep the preview designation
 until that validation is complete.
 
@@ -37,12 +37,12 @@ git status --short
 After the release preparation is committed and the tag is explicitly approved:
 
 ```bash
-git tag -a v0.2.1 -m "Undex v0.2.1"
-mkdir -p dist/v0.2.1
-git archive --format=tar.gz --prefix=undex-0.2.1/ v0.2.1 > dist/v0.2.1/undex-0.2.1.tar.gz
-(cd dist/v0.2.1 && sha256sum undex-0.2.1.tar.gz > SHA256SUMS)
-(cd dist/v0.2.1 && sha256sum -c SHA256SUMS)
-tar -tzf dist/v0.2.1/undex-0.2.1.tar.gz
+git tag -a v0.3.0 -m "Undex v0.3.0"
+mkdir -p dist/v0.3.0
+git archive --format=tar.gz --prefix=undex-0.3.0/ v0.3.0 > dist/v0.3.0/undex-0.3.0.tar.gz
+(cd dist/v0.3.0 && sha256sum undex-0.3.0.tar.gz > SHA256SUMS)
+(cd dist/v0.3.0 && sha256sum -c SHA256SUMS)
+tar -tzf dist/v0.3.0/undex-0.3.0.tar.gz
 ```
 
 The archive contains only the tagged source tree. It excludes `.git`, local
@@ -61,11 +61,11 @@ Push the reviewed branch and tag:
 
 ```bash
 git push origin main
-git push origin v0.2.1
+git push origin v0.3.0
 ```
 
 On GitHub, open **Releases → Draft a new release**, select the existing tag, use
-`Undex v0.2.1 (preview)` as the title, paste the notes from `docs/releases/v0.2.1.md`, and
+`Undex v0.3.0 (preview)` as the title, paste the notes from `docs/releases/v0.3.0.md`, and
 attach both assets. Save the draft before publishing. GitHub CLI is not required.
 
 Set the changelog date when publication is approved. Review the GitHub draft

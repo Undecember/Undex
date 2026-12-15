@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-12-15 (preview)
+
+- Offer the Undex routing preset during `$pstack:setup-pstack`. It loads
+  the 12 pstack role mappings, panel order, reasoning efforts, and session
+  effort default in one choice.
+- Preserve saved pstack choices on installer reruns and updates. Pstack
+  checks model availability during setup and lets users choose the startup hook.
+
 ## 0.2.1 — 2026-12-03 (preview)
 
 - Install the official Taste Skill Codex plugin by default, including during
